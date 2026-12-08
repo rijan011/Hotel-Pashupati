@@ -44,7 +44,7 @@ export const posts: Post[] = [
     description: "How to choose a wedding or bratabandha venue in Rautahat and Chandrapur: capacity, catering, parking, rooms for guests and when to book.",
     date: "2026-12-08",
     img: "hall",
-    answer: "When choosing a wedding venue in Rautahat, check capacity, in-house catering, parking, rooms for out-of-town guests and power backup, and book 1 to 3 months ahead in peak lagan season. Pashupati Hall at Hotel Pashupati in Chandrapur hosts weddings, receptions and bratabandha in two halls for about 1,500 and 200 guests, with catering and rooms in the same building.",
+    answer: "When choosing a wedding venue in Rautahat, check capacity, in-house catering, parking, rooms for out-of-town guests and power backup, and book 1 to 3 months ahead in peak lagan season. Pashupati Hall at Hotel Pashupati in Chandrapur hosts weddings, receptions and bratabandha with catering and rooms in the same building, and its sister venue Golden Banquet has halls for about 1,500 and 200 guests.",
     sections: [
       { h: "The venue checklist", list: ["Capacity for your guest list, plus space for food service.", "Catering by the venue, priced per plate, so one team is responsible for food.", "Stage, sound and lighting included or available.", "Parking for cars, jeeps and buses.", "Rooms for relatives travelling from Kathmandu, Birgunj or India.", "Generator or inverter backup."] },
       { h: "When to book", p: ["Wedding season follows the lagan dates, mostly in Mangsir, Magh, Falgun and Baisakh. Good venues fill up early on the best dates, so book as soon as your date is fixed."] },

@@ -93,7 +93,6 @@ export function baseGraph() {
       "@id": ids.hall,
       name: hall.name,
       url: `${SITE_URL}/events`,
-      maximumAttendeeCapacity: hall.capacity,
       telephone: hotel.phones.manager.tel,
       address,
       geo,

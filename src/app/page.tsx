@@ -57,7 +57,7 @@ export default function Home() {
               <li>Right on the Mahendra Highway, Chandrapur-4, with free parking for cars and buses</li>
               <li>AC and non-AC rooms, all with attached bathrooms and Wi-Fi</li>
               <li>Nepali Bhansa Ghar restaurant and bar, open to everyone</li>
-              <li>Two halls for about 1,500 and 200 guests</li>
+              <li>Pashupati Hall for weddings and events</li>
             </ul>
             <Link className="link-arrow" href="/about">Our story</Link>
           </div>

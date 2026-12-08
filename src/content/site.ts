@@ -72,7 +72,7 @@ export const owner = {
     { name: "Pashupati Hall", kind: "Wedding & event venue", img: "hall" },
     { name: "Family Restaurant", kind: "Family dining & bar", img: "family" },
     { name: "Nepali Bhansa Ghar", kind: "Nepali kitchen", img: "thali" },
-    { name: "Golden Banquet", kind: "Banquet & event venue", img: "golden" },
+    { name: "Golden Banquet", kind: "Banquet venue with halls for about 1,500 and 200 guests", img: "golden" },
     { name: "Yasoda Travels & Tours", kind: "Travel, tickets & vehicle hire", img: "travels" },
     { name: "Extra Variety Department Store", kind: "Retail", img: "store" },
   ],
@@ -152,13 +152,18 @@ export const rooms: Room[] = [
 
 export const hall = {
   name: "Pashupati Hall",
-  capacity: 1500,
-  spaces: [
-    { name: "Main hall", guests: 1500, note: "Big weddings, receptions and public programs" },
-    { name: "Small hall", guests: 200, note: "Seminars, meetings, birthdays and family functions" },
-  ],
+  // TODO(owner): Pashupati Hall's own capacity is not confirmed, so no number is shown.
   uses: ["Weddings & receptions", "Bratabandha & pasni", "Corporate seminars", "Political & social programs", "Birthday & family parties"],
-  features: ["Two halls: about 1,500 and 200 guests", "Stage & lighting", "Sound system", "Full catering from our kitchen", "Decoration on request", "Free parking for guests"],
+  features: ["Inside Hotel Pashupati", "Stage & lighting", "Sound system", "Full catering from our kitchen", "Decoration on request", "Free parking for guests"],
+};
+
+/** Sister venue (separate business, same owner). */
+export const goldenBanquet = {
+  name: "Golden Banquet",
+  halls: [
+    { name: "Main hall", guests: 1500 },
+    { name: "Small hall", guests: 200 },
+  ],
 };
 
 export const reviews = [
@@ -178,7 +183,7 @@ export const faqs = [
   { q: "How much does a room cost at Hotel Pashupati?", a: "Per night: Standard Non-AC Rs. 1,000, Standard AC Rs. 1,600, Deluxe AC Rs. 1,800, Super Deluxe Rs. 2,200 and Super Deluxe Suite Rs. 2,800. Every room has Wi-Fi and an attached bathroom. We accept cash and digital payments such as eSewa, Khalti and Fonepay; cards are not accepted." },
   { q: "How do I book a room?", a: "Call or WhatsApp 985-5085204, call the reception on 055-540204, or send a booking request from hotelpashupati.com.np/book. The front desk is open 24 hours." },
   { q: "Is there a restaurant at Hotel Pashupati?", a: "Yes. Nepali Bhansa Ghar, the hotel's restaurant, serves Nepali thali and khaja sets, momo, Newari food, Indian curries, Chinese and continental dishes, plus a bar. Non-guests are welcome, and you can order online." },
-  { q: "Can I hold a wedding or seminar at Hotel Pashupati?", a: "Yes. Pashupati Hall hosts weddings, receptions, bratabandha, seminars and parties in two halls: a main hall for about 1,500 guests and a small hall for about 200, with stage, sound, lighting and catering from the hotel kitchen. Call the manager on 984-2621833." },
+  { q: "Can I hold a wedding or seminar at Hotel Pashupati?", a: "Yes. Pashupati Hall hosts weddings, receptions, bratabandha, seminars and parties inside the hotel, with stage, sound, lighting and catering from the hotel kitchen. For very large weddings, our sister venue Golden Banquet has a hall for about 1,500 guests. Call the manager on 984-2621833." },
   { q: "Who owns Hotel Pashupati?", a: "Hotel Pashupati was founded on Ashar 15, 2065 B.S. by Surendra Bhattarai, a Nepalese entrepreneur from Chandrapur, Rautahat, who still runs it as Managing Director." },
   { q: "Is parking available?", a: "Yes, parking is free and secure for cars, SUVs, motorbikes and tour buses, and it is watched 24 hours a day." },
   { q: "What are the check-in and check-out times?", a: "Check-in and check-out are at 12 noon. Early check-in and late check-out depend on availability; call the front desk." },

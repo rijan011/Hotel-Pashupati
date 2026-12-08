@@ -1,4 +1,4 @@
-import { SITE_URL, hotel, owner, rooms, hall, faqs, developer } from "@/content/site";
+import { SITE_URL, hotel, owner, rooms, hall, goldenBanquet, faqs, developer } from "@/content/site";
 import { posts } from "@/content/blog";
 
 export const dynamic = "force-static";
@@ -26,7 +26,9 @@ ${rooms.map((r) => `- ${r.name}: ${r.price}. ${r.summary}`).join("\n")}
 - Nepali Bhansa Ghar: Nepali khana and khaja sets, momo, Newari, Indian, Chinese, continental, bar. Online order: ${SITE_URL}/restaurant/menu
 
 ## Events
-- ${hall.name}: ${hall.spaces.map((h) => `${h.name} about ${h.guests} guests`).join(", ")}. Payment: cash, eSewa, Khalti, Fonepay; no cards. ${hall.uses.join(", ")}.
+- ${hall.name} (inside the hotel): ${hall.uses.join(", ")}.
+- ${goldenBanquet.name} (sister venue, same owner): ${goldenBanquet.halls.map((h) => `${h.name.toLowerCase()} about ${h.guests} guests`).join(", ")}.
+- Payment: cash, eSewa, Khalti, Fonepay; cards not accepted.
 
 ## Founder
 - ${owner.name} (${owner.nameNe}), born ${owner.birthDateText} in ${owner.birthPlace}. ${owner.education}. ${owner.summary}
