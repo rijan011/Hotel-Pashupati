@@ -280,7 +280,7 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; clip-path: none; }
 .qty button { width: 34px; height: 34px; border: 0; background: transparent; cursor: pointer; font-size: 1.1rem; }
 .qty button:hover { background: var(--bg-2); }
 .qty output { min-width: 1.4rem; text-align: center; font-weight: 600; font-size: 0.9rem; }
-.cart-bar { position: fixed; z-index: 45; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(560px, calc(100% - 1.5rem)); background: var(--forest); color: var(--on-dark); border-radius: var(--radius); padding: 0.5rem 0.5rem 0.5rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-shadow: 0 20px 40px -18px rgb(0 0 0 / 0.5); animation: up 0.5s var(--ease); }
+.cart-bar { position: fixed; z-index: 45; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); translate: -50% 0; width: min(560px, calc(100% - 1.5rem)); background: var(--forest); color: var(--on-dark); border-radius: var(--radius); padding: 0.5rem 0.5rem 0.5rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-shadow: 0 20px 40px -18px rgb(0 0 0 / 0.5); animation: up 0.5s var(--ease); }
 @media (min-width: 961px) { .cart-bar { bottom: 1.5rem; } }
 .sheet { position: fixed; inset: 0; z-index: 70; background: rgb(20 30 25 / 0.55); display: grid; place-items: end center; }
 .sheet > div { width: min(640px, 100%); max-height: 92svh; overflow: auto; background: var(--bg); border-radius: 10px 10px 0 0; padding: 1.6rem clamp(1.2rem, 4vw, 2.2rem) 2rem; animation: up 0.45s var(--ease); }
@@ -317,7 +317,7 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; clip-path: none; }
 .legal a { color: var(--on-dark-2); text-decoration: underline; }
 
 /* Mobile dock */
-.dock { position: fixed; z-index: 48; left: 50%; bottom: calc(0.7rem + env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); width: min(440px, calc(100% - 1.2rem)); background: var(--forest); border-radius: 10px; padding: 0.35rem; box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.55); animation: up 0.7s var(--ease) 0.6s both; }
+.dock { position: fixed; z-index: 48; left: 50%; bottom: calc(0.7rem + env(safe-area-inset-bottom)); translate: -50% 0; display: grid; grid-template-columns: repeat(4, 1fr); width: min(440px, calc(100% - 1.2rem)); background: var(--forest); border-radius: 10px; padding: 0.35rem; box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.55); animation: up 0.7s var(--ease) 0.6s both; }
 .dock a { display: grid; justify-items: center; gap: 3px; padding: 0.45rem 0; border-radius: 7px; color: var(--on-dark); text-decoration: none; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; }
 .dock a.primary { background: var(--brass); color: #fff; }
 .dock svg { width: 20px; height: 20px; }
@@ -373,9 +373,10 @@ html.intro-run:not(.intro-ready) { animation: intro-scroll-failsafe 0s 3.5s forw
 html.intro-run [data-intro] { visibility: hidden; }
 html.intro-run.intro-ready [data-intro] { visibility: visible; }
 html.intro-run:not(.intro-ready) [data-intro], html.intro-run:not(.intro-ready) .header, html.intro-run:not(.intro-ready) .dock { animation: intro-failsafe 0s 3.5s forwards; }
-@keyframes intro-failsafe { to { visibility: visible; opacity: 1; translate: 0 0; } }
+@keyframes intro-failsafe { to { visibility: visible; opacity: 1; } }
 .header, .dock { transition: opacity 0.7s var(--ease), translate 0.7s var(--ease), background 0.35s, box-shadow 0.35s, transform 0.5s var(--ease); }
-html.intro-run:not(.intro-ui) .header, html.intro-run:not(.intro-ui) .nav-mark-wrap, html.intro-run:not(.intro-ui) .dock { visibility: hidden; opacity: 0; translate: 0 12px; }
+html.intro-run:not(.intro-ui) .header, html.intro-run:not(.intro-ui) .nav-mark-wrap { visibility: hidden; opacity: 0; translate: 0 12px; }
+html.intro-run:not(.intro-ui) .dock { visibility: hidden; opacity: 0; }
 
 .dim {
   --dim-bg: #c3c3c3;
@@ -694,3 +695,48 @@ html.intro-run:not(.intro-ui) .header, html.intro-run:not(.intro-ui) .nav-mark-w
 /* Showcase colours kept from Unspoken; dark mode block not used here */
 @media (prefers-reduced-motion: reduce) { .dim-ccard { transform: none; } }
 @media (max-width: 767px) { .dim.is-motion .dim-sub { top: 24%; } }
+
+/* ---------- Phones ---------- */
+.quick form > * { min-width: 0; }
+.quick input, .quick select { width: 100%; min-width: 0; }
+input[type="date"], input[type="time"] { min-width: 0; -webkit-appearance: none; appearance: none; min-height: 1.6em; }
+@media (hover: none) { .masonry figcaption { opacity: 1; } }
+@media (max-width: 760px) {
+  .section { padding: clamp(3.5rem, 12vw, 4.5rem) 0; }
+  .page-hero { padding: 5.75rem 0 2.75rem; }
+  .page-hero .wrap { gap: 1.6rem; }
+  .crumbs { margin-bottom: 1rem; }
+  .lede { font-size: 1.02rem; }
+  .head { margin-bottom: 1.6rem; gap: 1rem; }
+  .split { gap: 2rem; }
+  .row > .btn { flex: 1 1 auto; }
+  .quick { margin-top: 1rem; }
+  .quick form { padding: 0.35rem; }
+  .quick label { padding: 0.55rem 0.7rem; }
+  .quick label:nth-child(odd) { border-right: 1px solid var(--line); }
+  .quick label:nth-child(3), .quick label:nth-child(4) { border-bottom: 0; }
+  .reviews { grid-auto-columns: 86%; }
+  .review { padding: 1.25rem; }
+  .review blockquote { font-size: 1.02rem; line-height: 1.5; }
+  .faq summary { font-size: 1.1rem; padding: 1.05rem 0; }
+  .dish h3 { font-size: 1.15rem; }
+  .stack { aspect-ratio: 1 / 1; }
+  .footer { padding-top: 3.5rem; }
+  .footer h2 { font-size: 2.1rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.2rem; padding: 2.2rem 0; margin-top: 2.2rem; }
+  .footer-grid > :nth-child(-n+2) { grid-column: 1 / -1; }
+  .legal { flex-direction: column; gap: 0.4rem; }
+  .nav-menu-btn { min-height: 40px; padding: 0 14px; }
+  .menu-tools { top: 64px; }
+  .mi { gap: 0.6rem; }
+  .mi .btn.small { min-height: 38px; padding: 0 0.85rem; }
+  .qty button { width: 38px; height: 38px; }
+  .cart-bar { padding-left: 1rem; }
+  .sheet > div { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+  .masonry { columns: 2 150px; column-gap: 0.6rem; }
+  .masonry figure { margin-bottom: 0.6rem; }
+  .masonry figcaption { font-size: 0.72rem; padding: 0.4rem 0.6rem; }
+  .prose { font-size: 1rem; }
+  .stats b { font-size: 2rem; }
+  .panel { padding: 1.15rem; }
+}
