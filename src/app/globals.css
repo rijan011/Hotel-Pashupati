@@ -28,7 +28,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 350 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }
@@ -320,7 +320,7 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; clip-path: none; }
    Words, photo and tagline start hidden; JS (HomeHero) runs the timeline.
    Fail-safe: everything appears after 3.5s if JS never takes over. */
 .hh { position: relative; z-index: 0; }
-.hh-stage { --edge: 48px; --word: clamp(2.6rem, 9.4vw, 11rem); position: relative; height: 100dvh; min-height: 560px; overflow: hidden; background: var(--forest); color: var(--on-dark); }
+.hh-stage { --edge: 48px; --word: clamp(2.6rem, 9.4vw, 11rem); position: relative; height: 100dvh; min-height: 560px; overflow: hidden; background: var(--forest); color: #fff3cd; }
 @media (max-width: 767px) { .hh-stage { --edge: 22px; } }
 .hh-media { position: absolute; inset: 0; isolation: isolate; }
 .hh-shade { position: absolute; inset: 0; background: rgb(17 24 20 / 0.38); }
@@ -329,10 +329,15 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; clip-path: none; }
 .hh-w2 { right: calc(env(safe-area-inset-right) + var(--edge)); bottom: calc(env(safe-area-inset-bottom) + var(--edge)); }
 .hh-l { display: inline-block; will-change: transform; }
 .hh-ui { position: absolute; left: calc(env(safe-area-inset-left) + var(--edge)); bottom: calc(env(safe-area-inset-bottom) + var(--edge) + var(--word) * 0.85 + 1.75rem); max-width: 22rem; }
-.hh-ui p { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.4; opacity: 0.92; margin-bottom: 1.25rem; }
+.hh-ui p { font-size: 1.125rem; font-weight: 350; line-height: 1.375; opacity: 0.9; margin-bottom: 1.25rem; }
+@media (min-width: 640px) { .hh-ui p { font-size: 1.25rem; } }
+/* Portfolio "Casa Momo" button: compact, 5px radius, ↗ mark */
+.hh-ui .btn { min-height: 44px; padding: 0 1rem; border-radius: 5px; font-size: 0.9375rem; font-weight: 400; gap: 0.5rem; }
+.hh-ui .btn svg { width: 12px; height: 12px; }
+.hh-ui .btn.ghost.light { --bg: #fff3cd; color: #fff3cd; }
 @media (min-width: 1024px) { .hh-ui { bottom: calc(env(safe-area-inset-bottom) + var(--edge)); max-width: 26rem; } }
 @media (max-width: 960px) { .hh-stage { --edge-b: 5.4rem; } .hh-w2 { bottom: calc(env(safe-area-inset-bottom) + 5.4rem); } .hh-ui { bottom: calc(env(safe-area-inset-bottom) + 5.4rem + var(--word) * 0.85 + 1.5rem); } }
-.btn.light-solid { --bg: var(--on-dark); --fg: var(--ink); }
+.btn.light-solid { --bg: #fff3cd; --fg: #111204; }
 .btn.light-solid:hover { --bg: #fff; }
 
 html.intro-run { overflow: clip; background-color: var(--forest); }

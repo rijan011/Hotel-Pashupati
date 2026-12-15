@@ -150,7 +150,7 @@ export default function HomeHero({ tagline }: { tagline: string }) {
         <div ref={ui} data-intro className="hh-ui">
           <p data-ui>{tagline}</p>
           <div data-ui className="row">
-            <Link className="btn light-solid" href="/book">Book a stay</Link>
+            <Link className="btn light-solid" href="/book">Book a stay <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 9l6-6M4 3h5v5" /></svg></Link>
             <a className="btn ghost light" href={telLink(hotel.phones.hotel.tel)}>Call {hotel.phones.hotel.display}</a>
           </div>
         </div>

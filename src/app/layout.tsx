@@ -11,7 +11,7 @@ import { baseGraph, graph } from "@/lib/schema";
 
 const display = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
 const poppins = Poppins({ subsets: ["latin"], weight: "500", variable: "--font-poppins", display: "swap" });
-const sans = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
+const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
