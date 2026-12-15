@@ -7,7 +7,7 @@ import { img } from "@/lib/images";
 import { meta } from "@/lib/seo";
 import { crumbs, graph } from "@/lib/schema";
 
-export const metadata = meta("Contact: Phone, WhatsApp & Address", "Hotel Pashupati phone numbers: 985-5085204 (bookings), 055-540204 (reception), 984-2621833 (events). Address: Mahendra Highway, Chandrapur-4, Rautahat, Nepal.", "/contact");
+export const metadata = meta("Contact & Location: Hotel in Chandrapur, Rautahat", "Hotel Pashupati phone numbers: 985-5085204 (bookings), 055-540204 (reception), 984-2621833 (events). Address: Mahendra Highway, Chandrapur-4, Rautahat, Nepal.", "/contact");
 
 export default function Contact() {
   return (

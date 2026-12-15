@@ -23,7 +23,7 @@ export const gallery = [
   { src: exterior, alt: "Hotel Pashupati building on the Mahendra Highway, Chandrapur, Rautahat" },
   { src: suite, alt: "Super Deluxe Suite at Hotel Pashupati with lounge seating" },
   { src: hall, alt: "Pashupati Hall set up for an event in Chandrapur" },
-  { src: dining, alt: "Restaurant dining area at Hotel Pashupati" },
+  { src: dining, alt: "Hotel Pashupati restaurant menu: momo, biryani, burger and more" },
   { src: deluxe, alt: "Deluxe AC room with king bed at Hotel Pashupati" },
   { src: thali, alt: "Nepali Bhansa Ghar restaurant building, Chandrapur" },
   { src: reception, alt: "24-hour reception desk at Hotel Pashupati" },

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Marcellus, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,8 +9,8 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, hotel, developer } from "@/content/site";
 import { baseGraph, graph } from "@/lib/schema";
 
-const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
-const sans = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+const display = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
+const sans = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -33,10 +33,11 @@ export const metadata: Metadata = {
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION, other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined },
 };
 
-export const viewport: Viewport = { themeColor: "#110e0b", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1e2b25", width: "device-width", initialScale: 1 };
 
-// Runs before paint: enables reveal styles and shows the preloader once per session.
-const boot = `document.documentElement.classList.add('js');try{if(!sessionStorage.hp){sessionStorage.hp=1;document.documentElement.classList.add('first-visit')}}catch(e){}`;
+// Runs before paint: enables reveal styles, and plays the home intro once per session
+// (skipped for reduced motion and slow connections).
+const boot = `(function(){var h=document.documentElement;h.classList.add('js');try{var c=navigator.connection;if(location.pathname==='/'&&!sessionStorage.hpIntro&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&(c.saveData||/2g/.test(c.effectiveType)))){sessionStorage.hpIntro=1;h.classList.add('intro')}}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -47,7 +48,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <div className="loader" aria-hidden="true"><div><b><span>Hotel Pashupati</span></b><i /></div></div>
         <Header />
         <main id="main">{children}</main>
         <Footer />

@@ -9,6 +9,12 @@ import Lenis from "lenis";
 export default function Motion() {
   const path = usePathname();
 
+  // The home intro plays once; drop its class so later visits to "/" don't replay it.
+  useEffect(() => {
+    const t = setTimeout(() => document.documentElement.classList.remove("intro"), 3600);
+    return () => clearTimeout(t);
+  }, []);
+
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenis = reduce ? null : new Lenis({ lerp: 0.1, wheelMultiplier: 0.9 });
@@ -31,7 +37,10 @@ export default function Motion() {
         visible.forEach((el) => {
           const r = el.getBoundingClientRect();
           // "top" mode: 0 at page top, 1 when the element has scrolled out (heroes).
-          const p = el.dataset.progress === "top" ? Math.min(1, Math.max(0, -r.top / r.height)) : Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+          // "pin" mode: 0..1 while a tall section with a sticky stage scrolls through.
+          const mode = el.dataset.progress;
+          const raw = mode === "top" ? -r.top / r.height : mode === "pin" ? -r.top / Math.max(1, r.height - vh) : (vh - r.top) / (vh + r.height);
+          const p = Math.min(1, Math.max(0, raw));
           el.style.setProperty("--p", p.toFixed(4));
         });
       }

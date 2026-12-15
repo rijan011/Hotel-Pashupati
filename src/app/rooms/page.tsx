@@ -7,13 +7,13 @@ import { img } from "@/lib/images";
 import { meta } from "@/lib/seo";
 import { crumbs, graph } from "@/lib/schema";
 
-export const metadata = meta("Room Prices in Chandrapur, Rautahat: AC from Rs. 1,600", "Room prices at Hotel Pashupati, Chandrapur: Non-AC Rs. 1,000, AC Rs. 1,600, Deluxe Rs. 1,800, Super Deluxe Rs. 2,200, Suite Rs. 2,800. Wi-Fi, free parking.", "/rooms");
+export const metadata = meta("Rooms & Accommodations in Chandrapur from Rs. 1,000", "Room prices at Hotel Pashupati, Chandrapur: Non-AC Rs. 1,000, AC Rs. 1,600, Deluxe Rs. 1,800, Super Deluxe Rs. 2,200, Suite Rs. 2,800. Wi-Fi, free parking.", "/rooms");
 
 export default function Rooms() {
   return (
     <>
       <JsonLd data={graph(crumbs([["Rooms", "/rooms"]]))} />
-      <PageHero kicker="Rooms & suites" title={<>Rooms in Chandrapur from <em className="accent">Rs. 1,000</em></>} lede="Three kinds of room, all with an attached bathroom, Wi-Fi, 24-hour water and a front desk that never closes." image={img.deluxe} crumbs={[["Rooms", "/rooms"]]} />
+      <PageHero kicker="Rooms & accommodations" title={<>Rooms & executive suites from <em className="accent">Rs. 1,000</em></>} lede="Five room types from non-AC to the Super Deluxe Suite, all with an attached bathroom, Wi-Fi, 24-hour water and a front desk that never closes." image={img.deluxe} crumbs={[["Rooms", "/rooms"]]} />
       <section className="section"><div className="wrap"><RoomCards headingLevel={2} /></div></section>
       <section className="section alt">
         <div className="wrap grid g3">

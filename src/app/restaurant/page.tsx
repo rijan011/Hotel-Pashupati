@@ -9,14 +9,14 @@ import { img } from "@/lib/images";
 import { meta } from "@/lib/seo";
 import { crumbs, graph } from "@/lib/schema";
 
-export const metadata = meta("Restaurant in Chandrapur, Rautahat: Nepali Bhansa Ghar", "Nepali Bhansa Ghar at Hotel Pashupati, Chandrapur: Nepali khana and khaja sets, momo, Newari food, Indian, Chinese and continental dishes and a bar. Dine in, take away or order online.", "/restaurant");
+export const metadata = meta("Authentic Restaurant & Dining in Chandrapur, Rautahat", "Nepali Bhansa Ghar at Hotel Pashupati, Chandrapur: Nepali khana and khaja sets, momo, Newari food, Indian, Chinese and continental dishes and a bar. Dine in, take away or order online.", "/restaurant");
 
 export default function Restaurant() {
   const count = menu.reduce((t, s) => t + s.items.length, 0);
   return (
     <>
       <JsonLd data={graph(crumbs([["Restaurant", "/restaurant"]]))} />
-      <PageHero kicker="Nepali Bhansa Ghar" title={<>The restaurant Chandrapur <em className="accent">eats at</em></>} lede={`Over ${count} dishes and drinks, from a Rs. 250 veg khana set to the Pashupati Special. Open to everyone, not just hotel guests.`} image={img.dining} crumbs={[["Restaurant", "/restaurant"]]} />
+      <PageHero kicker="Nepali Bhansa Ghar" title={<>Authentic Nepali & <em className="accent">continental dining</em></>} lede={`Over ${count} dishes and drinks, from a Rs. 250 veg khana set to the Pashupati Special. Open to everyone, not just hotel guests.`} image={img.dining} crumbs={[["Restaurant", "/restaurant"]]} />
       <section className="section">
         <div className="wrap split">
           <div data-reveal>

@@ -25,7 +25,7 @@ export default function About() {
           </div>
           <div className="stack" data-progress>
             <div className="frame a"><Image src={img.exterior} alt="Hotel Pashupati building, Chandrapur" sizes="(max-width: 900px) 80vw, 40vw" placeholder="blur" /></div>
-            <div className="frame b"><Image src={img.dining} alt="Hotel Pashupati restaurant" sizes="(max-width: 900px) 50vw, 25vw" placeholder="blur" /></div>
+            <div className="frame b"><Image src={img.dining} alt="Hotel Pashupati restaurant menu" sizes="(max-width: 900px) 50vw, 25vw" placeholder="blur" /></div>
           </div>
         </div>
       </section>

@@ -43,7 +43,7 @@ export default function Owner() {
             <p className="kicker">Founder & Managing Director</p>
             <h1>{owner.name}</h1>
             <p className="lede" style={{ color: "#d9cdb8" }}>{owner.summary}</p>
-            <p className="display" lang="ne" style={{ fontSize: "1.6rem", color: "var(--brass-2)" }}>{owner.nameNe}</p>
+            <p className="display" lang="ne" style={{ fontSize: "1.6rem", color: "var(--gold)" }}>{owner.nameNe}</p>
             <a className="btn brass" href={telLink(hotel.phones.owner.tel)}>Business contact · {hotel.phones.owner.display}</a>
           </div>
           <div className="tilt3d" data-progress><div className="frame" style={{ aspectRatio: "4 / 5", maxWidth: 440, marginInline: "auto" }}><Image src={img.owner} alt="Portrait of Surendra Bhattarai, founder of Hotel Pashupati, Chandrapur" priority sizes="(max-width: 900px) 90vw, 440px" placeholder="blur" /></div></div>
@@ -88,7 +88,7 @@ export default function Owner() {
           <p className="kicker">Timeline</p>
           <h2>From Morang to the Mahendra Highway</h2>
           <div className="grid g3" style={{ marginTop: "2.5rem" }}>
-            {timeline.map(([y, t], i) => <div key={y} data-reveal style={{ ["--d" as string]: i, borderTop: "1px solid rgba(255,255,255,.18)", paddingTop: "1.2rem" }}><b className="display" style={{ fontSize: "2.4rem", color: "var(--brass-2)" }}>{y}</b><p className="muted">{t}</p></div>)}
+            {timeline.map(([y, t], i) => <div key={y} data-reveal style={{ ["--d" as string]: i, borderTop: "1px solid rgba(255,255,255,.18)", paddingTop: "1.2rem" }}><b className="display" style={{ fontSize: "2.4rem", color: "var(--gold)" }}>{y}</b><p className="muted">{t}</p></div>)}
           </div>
         </div>
       </section>

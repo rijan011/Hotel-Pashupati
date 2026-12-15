@@ -8,7 +8,7 @@ import { img } from "@/lib/images";
 import { meta } from "@/lib/seo";
 import { crumbs, graph, faqSchema } from "@/lib/schema";
 
-export const metadata = meta("Wedding & Party Hall in Rautahat, Chandrapur", `Pashupati Hall at Hotel Pashupati, Chandrapur: wedding, reception, bratabandha, seminar and party venue in Rautahat inside the hotel, with catering, stage, sound and parking.`, "/events");
+export const metadata = meta("Event & Banquet Hall in Chandrapur, Rautahat", `Pashupati Hall at Hotel Pashupati, Chandrapur: wedding, reception, bratabandha, seminar and party venue in Rautahat inside the hotel, with catering, stage, sound and parking.`, "/events");
 
 const q = [
   { q: "How many guests does Pashupati Hall hold?", a: `Call the manager on 984-2621833 for the current seating plan. For very large weddings, our sister venue Golden Banquet has a main hall for about 1,500 guests and a small hall for about 200.` },

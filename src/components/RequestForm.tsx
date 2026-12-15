@@ -10,24 +10,25 @@ const TABS: { id: Exclude<RequestType, "order">; label: string }[] = [
   { id: "hall", label: "Pashupati Hall" },
   { id: "contact", label: "Question" },
 ];
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
-export default function RequestForm({ initial = "room", lockType = false, room }: { initial?: Exclude<RequestType, "order">; lockType?: boolean; room?: string }) {
+export default function RequestForm({ initial = "room", lockType = false, room, only }: { initial?: Exclude<RequestType, "order">; lockType?: boolean; room?: string; only?: Exclude<RequestType, "order">[] }) {
   const [type, setType] = useState(initial);
+  const tabs = only ? TABS.filter((t) => only.includes(t.id)) : TABS;
   const ref = useRef<HTMLFormElement>(null);
   // Prefill from the home page quick-booking bar (/book?checkIn=...&roomType=...).
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     const t = q.get("type");
     const id = requestAnimationFrame(() => {
-      if (!lockType && t && TABS.some((x) => x.id === t)) setType(t as typeof initial);
+      if (!lockType && !only && t && TABS.some((x) => x.id === t)) setType(t as typeof initial);
       requestAnimationFrame(() => q.forEach((v, k) => {
         const el = ref.current?.elements.namedItem(k);
         if (el && "value" in el) (el as unknown as HTMLInputElement).value = v;
       }));
     });
     return () => cancelAnimationFrame(id);
-  }, [lockType]);
+  }, [lockType, only]);
   const [state, setState] = useState<{ s: "idle" | "busy" | "ok" | "err"; msg?: string; ref?: string; wa?: string }>({ s: "idle" });
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -58,7 +59,7 @@ export default function RequestForm({ initial = "room", lockType = false, room }
     <form ref={ref} className="form" onSubmit={submit}>
       {!lockType && (
         <div className="seg" role="group" aria-label="What would you like to book?">
-          {TABS.map((t) => <button type="button" key={t.id} aria-pressed={type === t.id} onClick={() => setType(t.id)}>{t.label}</button>)}
+          {tabs.map((t) => <button type="button" key={t.id} aria-pressed={type === t.id} onClick={() => setType(t.id)}>{t.label}</button>)}
         </div>
       )}
       <div className="two">
