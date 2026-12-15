@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { hotel, owner, developer, telLink, waLink } from "@/content/site";
-import Bolts from "@/components/Bolts";
 
 export default function Footer() {
   const p = hotel.phones;
   const social = Object.entries(hotel.social).filter(([, u]) => u);
   return (
     <footer className="footer">
-      <Bolts seed={41} count={3} />
       <div className="wrap">
         <p className="kicker">Hotel Pashupati, since {hotel.foundedBs}</p>
         <h2>Stop for a night. Stay for the welcome.</h2>

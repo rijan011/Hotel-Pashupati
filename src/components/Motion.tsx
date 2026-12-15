@@ -9,11 +9,6 @@ import Lenis from "lenis";
 export default function Motion() {
   const path = usePathname();
 
-  // The home intro plays once; drop its class so later visits to "/" don't replay it.
-  useEffect(() => {
-    const t = setTimeout(() => document.documentElement.classList.remove("intro"), 3600);
-    return () => clearTimeout(t);
-  }, []);
 
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

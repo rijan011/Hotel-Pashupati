@@ -9,7 +9,7 @@ export const metadata = meta("Book a Room in Chandrapur, Rautahat", "Book Hotel 
 export default function Book() {
   return (
     <>
-      <PageHero kicker="Bookings" title={<>Book direct, <em className="accent">pay at the hotel</em></>} lede="Three quick steps. We call you to confirm, with no advance payment and no booking fees." crumbs={[["Book", "/book"]]} seed={5} />
+      <PageHero kicker="Bookings" title={<>Book direct, <em className="accent">pay at the hotel</em></>} lede="Three quick steps. We call you to confirm, with no advance payment and no booking fees." crumbs={[["Book", "/book"]]} />
       <section className="section">
         <div className="wrap split" style={{ alignItems: "start" }}>
           <div className="panel"><h2 style={{ fontSize: "1.9rem" }}>Book a room</h2><BookingFlow /></div>

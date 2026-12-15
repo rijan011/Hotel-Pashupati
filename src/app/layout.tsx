@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Marcellus, Hanken_Grotesk } from "next/font/google";
+import { Marcellus, Hanken_Grotesk, Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -10,6 +10,7 @@ import { SITE_URL, hotel, developer } from "@/content/site";
 import { baseGraph, graph } from "@/lib/schema";
 
 const display = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
+const poppins = Poppins({ subsets: ["latin"], weight: "500", variable: "--font-poppins", display: "swap" });
 const sans = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
@@ -37,11 +38,11 @@ export const viewport: Viewport = { themeColor: "#1e2b25", width: "device-width"
 
 // Runs before paint: enables reveal styles, and plays the home intro once per session
 // (skipped for reduced motion and slow connections).
-const boot = `(function(){var h=document.documentElement;h.classList.add('js');try{var c=navigator.connection;if(location.pathname==='/'&&!sessionStorage.hpIntro&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&(c.saveData||/2g/.test(c.effectiveType)))){sessionStorage.hpIntro=1;h.classList.add('intro')}}catch(e){}})()`;
+const boot = `(function(){var h=document.documentElement;h.classList.add('js');try{var c=navigator.connection;if(location.pathname==='/'&&!sessionStorage.hpIntro&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&(c.saveData||/(^|-)2g$|^3g$/.test(c.effectiveType||'')))){sessionStorage.hpIntro=1;h.classList.add('intro-run')}}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${poppins.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <JsonLd data={graph(...baseGraph())} />

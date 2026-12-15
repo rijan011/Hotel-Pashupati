@@ -1,11 +1,9 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import Bolts from "@/components/Bolts";
 
-export default function PageHero({ kicker, title, lede, image, crumbs, seed = 3 }: { kicker: string; title: React.ReactNode; lede?: string; image?: StaticImageData; crumbs: [string, string][]; seed?: number }) {
+export default function PageHero({ kicker, title, lede, image, crumbs }: { kicker: string; title: React.ReactNode; lede?: string; image?: StaticImageData; crumbs: [string, string][] }) {
   return (
     <section className={`page-hero${image ? "" : " no-img"}`}>
-      <Bolts seed={seed} count={2} />
       <div className="wrap">
         <div>
           <nav className="crumbs" aria-label="Breadcrumb">

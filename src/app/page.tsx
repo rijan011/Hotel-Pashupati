@@ -5,44 +5,31 @@ import { signatureDishes, npr } from "@/content/menu";
 import { img } from "@/lib/images";
 import { faqSchema, reviewSchema, graph } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
-import Bolts from "@/components/Bolts";
-import Spiral from "@/components/Spiral";
+import HomeHero from "@/components/HomeHero";
+import Showcase from "@/components/showcase/Showcase";
 import RoomCards from "@/components/RoomCards";
 import Reviews from "@/components/Reviews";
 import Faq from "@/components/Faq";
 import MapBlock from "@/components/MapBlock";
 
-// Each letter rises on its own during the first-visit intro.
-const letters = (w: string) => w.toUpperCase().split("").map((c, i) => <span className="l" key={i} style={{ ["--i" as string]: i }}>{c}</span>);
+const showcase = [
+  { src: img.exterior.src, alt: "Hotel Pashupati building, Chandrapur", title: "Hotel Pashupati", sub: "Mahendra Highway, Chandrapur", href: "/about" },
+  { src: img.suite.src, alt: "Super Deluxe Suite", title: "Super Deluxe Suite", sub: "Rs. 2,800 / night", href: "/rooms#super-deluxe-suite" },
+  { src: img.hallWedding.src, alt: "Wedding in Pashupati Hall", title: "Pashupati Hall", sub: "Weddings & events", href: "/events" },
+  { src: img.deluxe.src, alt: "Deluxe AC room", title: "Deluxe AC Room", sub: "Rs. 1,800 / night", href: "/rooms#deluxe-ac" },
+  { src: img.thali.src, alt: "Nepali Bhansa Ghar restaurant", title: "Nepali Vansa Ghar", sub: "Restaurant & bar", href: "/restaurant" },
+  { src: img.reception.src, alt: "24-hour reception", title: "24-hour reception", sub: "Call 985-5085204", href: "/contact" },
+  { src: img.hall.src, alt: "Pashupati Hall set up for an event", title: "Events", sub: "Seminars & parties", href: "/events" },
+  { src: img.standard.src, alt: "Standard room", title: "Standard Room", sub: "From Rs. 1,000", href: "/rooms" },
+  { src: img.side.src, alt: "Free parking", title: "Free parking", sub: "Cars & buses", href: "/location" },
+];
 
 export default function Home() {
   return (
     <>
       <JsonLd data={graph(faqSchema(faqs.slice(0, 7)), ...reviewSchema())} />
 
-      <section className="hero" data-progress="top">
-        <div className="hero-media">
-          <Image src={img.exterior} alt="Hotel Pashupati on the Mahendra Highway in Chandrapur, Rautahat" priority fetchPriority="high" sizes="100vw" placeholder="blur" />
-        </div>
-        <Bolts seed={11} count={3} />
-        <h1 className="hero-mark">
-          <span className="w w1" aria-hidden="true">{letters("Hotel")}</span>
-          <span className="w w2" aria-hidden="true">{letters("Pashupati")}</span>
-          <span className="sub">Hotel Pashupati: timeless elegance and luxury stay in Chandrapur, Rautahat</span>
-        </h1>
-        <div className="hero-ui">
-          <p>Timeless elegance on the Mahendra Highway, Chandrapur, Rautahat. Rooms from {npr(rooms[0].priceFrom)}, a Nepali kitchen and Pashupati Hall. Family run since 2065 B.S.</p>
-          <div className="row">
-            <Link className="btn brass" href="/book">Book a stay</Link>
-            <a className="btn ghost light" href={telLink(hotel.phones.hotel.tel)}>Call {hotel.phones.hotel.display}</a>
-          </div>
-          <div className="hero-meta">
-            <span><b>{hotel.rating.value}★</b>Google rating</span>
-            <span><b>24/7</b>Front desk</span>
-            <span><b>Free</b>Parking & Wi-Fi</span>
-          </div>
-        </div>
-      </section>
+      <HomeHero tagline={`Timeless elegance on the Mahendra Highway, Chandrapur, Rautahat. Rooms from ${npr(rooms[0].priceFrom)}, Nepali Vansa Ghar and Pashupati Hall.`} />
 
       <div className="quick wrap">
         <form action="/book" aria-label="Check availability">
@@ -87,10 +74,15 @@ export default function Home() {
         </div>
       </section>
 
-      <Spiral />
+      <Showcase
+        line1="Stay, dine"
+        line2="& celebrate"
+        subtitle={"Explore Hotel Pashupati\nrooms, food and hall\nin Chandrapur."}
+        link={{ href: "/gallery", label: "Open the gallery" }}
+        items={showcase}
+      />
 
       <section className="section dark">
-        <Bolts seed={23} count={2} />
         <div className="wrap split rev">
           <div data-reveal>
             <p className="kicker">Restaurant & bar</p>
